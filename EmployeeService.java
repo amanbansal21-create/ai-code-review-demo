@@ -12,7 +12,7 @@ public class EmployeeService {
 
     public String processEmployee(String name, int age, String department, String salary) {
 
-        System.out.println("Processing Employee");
+        System.out.println("Processing Employee Request");
 
         if(name != null){
 
@@ -20,7 +20,7 @@ public class EmployeeService {
 
                 if(age>18){
 
-                    System.out.println(name);
+                    System.out.println(name.toUpperCase());
 
                 }
 
@@ -39,8 +39,9 @@ public class EmployeeService {
 
             Statement stmt = conn.createStatement();
 
-            String query =
-                    "select * from employee where name='" + name + "'";
+            // SQL Injection
+            String query = "select * from employee where department='" + department +
+                    "' and name='" + name + "'";
 
             stmt.executeQuery(query);
 
@@ -50,13 +51,15 @@ public class EmployeeService {
 
         }
 
-        if(department.equals("IT")){
+        // Possible NullPointerException
+        if(department.equalsIgnoreCase("IT")){
 
             result="Developer";
 
         }
 
-        if(salary=="10000"){
+        // Incorrect String comparison
+        if(salary=="20000"){
 
             System.out.println("Salary matched");
 
@@ -70,35 +73,40 @@ public class EmployeeService {
 
         }
 
-        if(age>60){
-
-            return null;
-
-        }
-
-        int bonus=1000;
-
-        if(age>30){
-
-            bonus=bonus+100;
-
-        }
-
-        if(age>40){
-
-            bonus=bonus+200;
-
-        }
-
-        if(age>50){
-
-            bonus=bonus+300;
-
-        }
-
-        String password="admin123";
+        // Hardcoded password
+        String password="Welcome@123";
 
         System.out.println(password);
+
+        // Magic numbers
+        int incentive = 500;
+
+        if(age>25){
+
+            incentive += 100;
+
+        }
+
+        if(age>35){
+
+            incentive += 200;
+
+        }
+
+        if(age>45){
+
+            incentive += 300;
+
+        }
+
+        // Empty catch block
+        try{
+
+            int x = 10/0;
+
+        }catch(Exception ex){
+
+        }
 
         return result;
 
@@ -114,7 +122,11 @@ public class EmployeeService {
 
                     if(employee.getSalary()!=null){
 
-                        System.out.println("Updating");
+                        if(employee.getDepartment().equals("HR")){
+
+                            System.out.println(employee.getName());
+
+                        }
 
                     }
 
@@ -123,6 +135,12 @@ public class EmployeeService {
             }
 
         }
+
+    }
+
+    public void deleteEmployee(int employeeId){
+
+        System.out.println("Deleting employee : " + employeeId);
 
     }
 
